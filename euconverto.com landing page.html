@@ -1,0 +1,995 @@
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Converto - O Seu Assistente Virtual 24/7</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #0ea5e9;
+            --dark: #0f172a;
+            --gray: #64748b;
+            --light-gray: #f1f5f9;
+            --white: #ffffff;
+            --highlight-bg: #0f172a;
+            --highlight-pill: #ef2f75;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .header {
+            background: var(--white);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            align-items:center;
+        }
+
+        .nav-link {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .language-switcher {
+            position: relative;
+            margin-left: 20px;
+        }
+
+        .lang-dropdown {
+            background: white;
+            border: 2px solid var(--light-gray);
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            min-width: 70px;
+            justify-content: center;
+        }
+
+        .lang-dropdown:hover {
+            border-color: var(--primary);
+        }
+
+        .lang-arrow {
+            font-size: 10px;
+            transition: transform 0.2s;
+        }
+
+        .lang-dropdown.open .lang-arrow {
+            transform: rotate(180deg);
+        }
+
+        .lang-options {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 8px;
+            background: white;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: none;
+            min-width: 80px;
+            z-index: 100;
+        }
+
+        .lang-options.open {
+            display: block;
+        }
+
+        .lang-option {
+            padding: 12px 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .lang-option:hover {
+            background: var(--light-gray);
+        }
+
+        .lang-option:first-child {
+            border-radius: 6px 6px 0 0;
+        }
+
+        .lang-option:last-child {
+            border-radius: 0 0 6px 6px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            padding: 12px 28px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            border: 2px solid var(--primary);
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+            padding: 100px 40px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 22px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero .btn-primary {
+            font-size: 18px;
+            padding: 16px 40px;
+        }
+
+        .hero .btn-secondary {
+            font-size: 18px;
+            padding: 16px 40px;
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+            color: white;
+        }
+
+        .hero .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .section {
+            padding: 100px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .section-subtitle {
+            font-size: 20px;
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(37, 99, 235, 0.15);
+            border-color: var(--primary);
+        }
+
+        .benefit-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .benefit-card h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--dark);
+        }
+
+        .benefit-card p {
+            font-size: 17px;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        .how-it-works {
+            background: var(--light-gray);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 50px;
+            margin-top: 60px;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: 800;
+            margin: 0 auto 24px;
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.3);
+        }
+
+        .step h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--dark);
+        }
+
+        .step p {
+            font-size: 17px;
+            color: var(--gray);
+            line-height:1.7;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .pricing-card {
+            position: relative;
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px 50px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 16px 50px rgba(37, 99, 235, 0.2);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.08) translateY(-10px);
+        }
+
+        .plan-highlight {
+            position: absolute;
+            top: -32px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--highlight-bg);
+            color: #fff;
+            padding: 10px 24px;
+            border-radius: 18px;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .plan-highlight span[data-inline="true"] {
+            display: inline-flex !important;
+        }
+
+        .plan-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gray);
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .plan-price {
+            font-size: 56px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .plan-price span {
+            font-size: 24px;
+            color: var(--gray);
+        }
+
+        .plan-description {
+            color: var(--gray);
+            margin-bottom: 32px;
+            font-size: 16px;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 40px;
+            text-align: left;
+            padding-left: 0;
+        }
+
+        .plan-features li {
+            padding: 12px 0;
+            color: var(--dark);
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .plan-features li::before {
+            content: "✓";
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+            padding: 100px 40px;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 24px;
+        }
+
+        .cta-section p {
+            font-size: 22px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 40px 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-actions {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .pricing-card,
+            .pricing-card.featured {
+                padding-top: 70px;
+            }
+
+            .benefits-grid,
+            .steps-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        [data-lang] { display: none !important; }
+        html[lang="pt"] [data-lang="pt"] { display: block !important; }
+        html[lang="en"] [data-lang="en"] { display: block !important; }
+        html[lang="pt"] [data-lang="pt"][data-inline="true"] { display: inline !important; }
+        html[lang="en"] [data-lang="en"][data-inline="true"] { display: inline !important; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="#" class="logo">euconverto.com</a>
+            <div class="nav-links">
+                <a href="#benefits" class="nav-link" data-lang="pt">Benefícios</a>
+                <a href="#benefits" class="nav-link" data-lang="en">Benefits</a>
+                
+                <a href="#how" class="nav-link" data-lang="pt">Como Funciona</a>
+                <a href="#how" class="nav-link" data-lang="en">How It Works</a>
+                
+                <a href="#pricing" class="nav-link" data-lang="pt">Preços</a>
+                <a href="#pricing" class="nav-link" data-lang="en">Pricing</a>
+            </div>
+
+            <div class="nav-actions">
+                <div class="language-switcher">
+                    <div class="lang-dropdown" onclick="toggleLangDropdown()">
+                        <span id="currentLang">🇵🇹</span>
+                        <span class="lang-arrow">▼</span>
+                    </div>
+                    <div class="lang-options" id="langOptions">
+                        <div class="lang-option" onclick="selectLanguage('pt', '🇵🇹')">🇵🇹</div>
+                        <div class="lang-option" onclick="selectLanguage('en', '🇬🇧')">🇬🇧</div>
+                    </div>
+                </div>
+
+                <a href="https://euconverto.com/login" class="btn-secondary" data-lang="pt">Entrar</a>
+                <a href="https://euconverto.com/login" class="btn-secondary" data-lang="en">Log In</a>
+
+                <a href="#pricing" class="btn-primary" data-lang="pt">Começar Agora</a>
+                <a href="#pricing" class="btn-primary" data-lang="en">Get Started</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1 data-lang="pt">O Seu Assistente Virtual que Nunca Dorme</h1>
+            <h1 data-lang="en">Your Virtual Assistant That Never Sleeps</h1>
+            
+            <p data-lang="pt">
+                Farto de ter o telemóvel sempre a tocar? Perguntas repetitivas? Clientes esquecidos?<br>
+                Use o nosso assistente virtual e plataforma que trabalha 24/7 para si.
+            </p>
+            <p data-lang="en">
+                Tired of your phone always ringing? Repetitive questions? Forgotten customers?<br>
+                Use our virtual assistant and platform that works 24/7 for you.
+            </p>
+            
+            <div class="hero-buttons">
+                <a href="#pricing" class="btn-primary" data-lang="pt">Começar Agora</a>
+                <a href="#pricing" class="btn-primary" data-lang="en">Get Started</a>
+                
+                <a href="#how" class="btn-secondary" data-lang="pt">Ver Como Funciona</a>
+                <a href="#how" class="btn-secondary" data-lang="en">See How It Works</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="benefits">
+        <h2 class="section-title" data-lang="pt">Porque deve usar o nosso assistente?</h2>
+        <h2 class="section-title" data-lang="en">Why Should I Use Converto?</h2>
+        
+        <p class="section-subtitle" data-lang="pt">
+            O seu negócio não pode parar. Com o nosso assistente e plataforma, estará sempre disponível para os seus clientes!
+        </p>
+        <p class="section-subtitle" data-lang="en">
+            Your business can't stop. With our assistant and platform, you're always available for your customers!
+        </p>
+
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">💬</div>
+                <h3 data-lang="pt">Atendimento 24/7</h3>
+                <h3 data-lang="en">24/7 Support</h3>
+                <p data-lang="pt">
+                    O seu assistente está sempre disponível, mesmo quando está a dormir, de férias ou ocupado. Nunca mais perca um cliente.
+                </p>
+                <p data-lang="en">
+                    Your assistant is always available, even when you're sleeping, on vacation, or busy. Never lose a customer again.
+                </p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">📈</div>
+                <h3 data-lang="pt">Aumenta as Vendas</h3>
+                <h3 data-lang="en">Increases Sales</h3>
+                <p data-lang="pt">
+                    Responde instantaneamente a perguntas, e envia-os diretamente para si quando estão prontos para comprar.
+                </p>
+                <p data-lang="en">
+                    Instantly answers questions, and sends them directly to you when they're ready to buy.
+                </p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">⏱️</div>
+                <h3 data-lang="pt">Poupa Tempo</h3>
+                <h3 data-lang="en">Saves Time</h3>
+                <p data-lang="pt">
+                    Deixe o assistente responder às mesmas perguntas repetidamente. Foque-se no que realmente importa: fechar vendas e fazer crescer o seu negócio.
+                </p>
+                <p data-lang="en">
+                    Let the assistant answer the same questions repeatedly. Focus on what really matters: closing sales and growing your business.
+                </p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">🎯</div>
+                <h3 data-lang="pt">Plataforma de Gestão</h3>
+                <h3 data-lang="en">Management Platform</h3>
+                <p data-lang="pt">
+                    Acesso a uma plataforma onde pode organizar todos os seus leads, adicionar clientes e acompanhar o progresso das conversas.
+                </p>
+                <p data-lang="en">
+                    Access to a platform where you can organize all your leads, add clients, and track conversation progress.
+                </p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">🎨</div>
+                <h3 data-lang="pt">Totalmente Personalizável</h3>
+                <h3 data-lang="en">Fully Customizable</h3>
+                <p data-lang="pt">
+                    Adapte as cores, mensagens e personalidade do assistente à sua marca! Parece mesmo parte do seu negócio.
+                </p>
+                <p data-lang="en">
+                    Adapt colors, messages, and the assistant's personality to your brand! It really feels like part of your business.
+                </p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">🚀</div>
+                <h3 data-lang="pt">Pronto em Minutos</h3>
+                <h3 data-lang="en">Ready in Minutes</h3>
+                <p data-lang="pt">
+                    Não precisa de saber programar. Configure em minutos, cole um código no seu site e está pronto. Simples e rápido.
+                </p>
+                <p data-lang="en">
+                    No coding required. Set up in minutes, paste code on your website, and you're done. Simple and fast.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section how-it-works" id="how">
+        <h2 class="section-title" data-lang="pt">Como Funciona?</h2>
+        <h2 class="section-title" data-lang="en">How Does It Work?</h2>
+        
+        <p class="section-subtitle" data-lang="pt">
+            Em apenas 3 passos simples, o seu assistente estará a funcionar
+        </p>
+        <p class="section-subtitle" data-lang="en">
+            In just 3 simple steps, your assistant will be up and running
+        </p>
+
+        <div class="steps-grid">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3 data-lang="pt">Registe-se</h3>
+                <h3 data-lang="en">Sign Up</h3>
+                <p data-lang="pt">
+                    Crie a sua conta em 2 minutos. Simples e rápido.
+                </p>
+                <p data-lang="en">
+                    Create your account in 2 minutes. Simple and fast.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3 data-lang="pt">Personalize</h3>
+                <h3 data-lang="en">Customize</h3>
+                <p data-lang="pt">
+                    Escolha as cores, escreva as mensagens e ensine o assistente sobre o seu negócio. Interface simples e intuitiva.
+                </p>
+                <p data-lang="en">
+                    Choose colors, write messages, and teach the assistant about your business. Simple and intuitive interface.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3 data-lang="pt">Cole no Site</h3>
+                <h3 data-lang="en">Paste on Website</h3>
+                <p data-lang="pt">
+                    Copie o código gerado automaticamente e cole no seu site. Funciona em WordPress, Wix, Shopify e qualquer website.
+                </p>
+                <p data-lang="en">
+                    Copy the automatically generated code and paste it on your website. Works on WordPress, Wix, Shopify, and any website.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="pricing">
+        <h2 class="section-title" data-lang="pt">Planos Simples e Transparentes</h2>
+        <h2 class="section-title" data-lang="en">Simple and Transparent Plans</h2>
+        
+        <p class="section-subtitle" data-lang="pt">
+            Escolha o plano ideal para o seu negócio. Cancele quando quiser.
+        </p>
+        <p class="section-subtitle" data-lang="en">
+            Choose the ideal plan for your business. Cancel anytime.
+        </p>
+
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="plan-name">STARTER</div>
+                <div class="plan-price">€49<span data-lang="pt">/mês</span><span data-lang="en">/month</span></div>
+                <p class="plan-description" data-lang="pt">Para pequenos negócios</p>
+                <p class="plan-description" data-lang="en">For small businesses</p>
+                <ul class="plan-features">
+                    <li>
+                        <span data-lang="pt">1 assistente</span>
+                        <span data-lang="en" data-inline="true">1 assistant</span>
+                    </li>
+                    <li>
+                        <span data-lang="pt">500 conversas/mês</span>
+                        <span data-lang="en" data-inline="true">500 conversations/month</span>
+                    </li>
+                    <li>
+                        <span data-lang="pt">Sem personalização</span>
+                        <span data-lang="en" data-inline="true">No customization</span>
+                    </li>
+                    <li>
+                        <span data-lang="pt">FAQs limitadas</span>
+                        <span data-lang="en" data-inline="true">Limited FAQs</span>
+                    </li>
+                    <li>
+                        <span data-lang="pt">Suporte por email</span>
+                        <span data-lang="en" data-inline="true">Email support</span>
+                    </li>
+                </ul>
+                <a href="#" class="btn-secondary" data-lang="pt">Começar</a>
+                <a href="#" class="btn-secondary" data-lang="en">Get Started</a>
+            </div>
+
+            <div class="pricing-card featured">
+                <div class="plan-highlight">
+                    <span data-lang="pt">Mais Popular</span>
+                    <span data-lang="en">Most Popular</span>
+                </div>
+                <div class="plan-name">PROFESSIONAL</div>
+                <div class="plan-price">€149<span data-lang="pt">/mês</span><span data-lang="en">/month</span></div>
+                <p class="plan-description" data-lang="pt" style="text-decoration: underline; font-weight: 700;">Mais popular</p>
+                <p class="plan-description" data-lang="en" style="text-decoration: underline; font-weight: 700;">Most popular</p>
+                <ul class="plan-features">
+                    <li>
+                        <span data-lang="pt">1 assistente</span>
+                        <span data-lang="en" data-inline="true">1 assistant</span>
+                    </li>
+                    <li>
+                        <span data-lang="pt">2.000 conversas/mês</span>
+                        <span data-lang="en" data-inline="true">2,000 conversations/month</span>
+                    </li>
+                    <li>
+                        <span data-lang="pt">Personalização total</span>
+                        <span data-lang="en" data-inline="true">Full customization</span>
+                    </li>
+                    <li>
+                        <span data-lang="pt">FAQs ilimitadas</span>
+                        <span data-lang="en" data-inline="true">Unlimited FAQs</span>
+                    </li>
+                    <li>
+                        <span data-lang="pt">Plataforma de gestão de leads</span>
+                        <span data-lang="en" data-inline="true">Lead management platform</span>
+                    </li>
+                    <li>
+                        <span data-lang="pt">Integrações (Google, Email)</span>
+                        <span data-lang="en" data-inline="true">Integrations (Google, Email)</span>
+                    </li>
+                    <li>
+                        <span data-lang="pt">Suporte prioritário</span>
+                        <span data-lang="en" data-inline="true">Priority support</span>
+                    </li>
+                </ul>
+                <a href="#" class="btn-primary" data-lang="pt">Começar</a>
+                <a href="#" class="btn-primary" data-lang="en">Get Started</a>
+            </div>
+
+            <div class="pricing-card">
+                <div class="plan-name">BUSINESS</div>
+                <div class="plan-price">€299<span data-lang="pt">/mês</span><span data-lang="en">/month</span></div>
+                <p class="plan-description" data-lang="pt">Para empresas de grande dimensão</p>
+                <p data-lang="en" class="plan-description">For large companies</p>
+                <ul class="plan-features">
+                    <li>
+                        <span data-lang="pt">3 assistentes</span>
+                        <span data-lang="en" data-inline="true">3 assistants</span>
+                    </li>
+                    <li>
+                        <span data-lang="pt">Conversas ilimitadas</span>
+                        <span data-lang="en" data-inline="true">Unlimited conversations</span>
+                    </li>
+                    <li>
+                        <span data-lang="pt">Personalização total</span>
+                        <span data-lang="en" data-inline="true">Full customization</span>
+                    </li>
+                    <li>
+                        <span data-lang="pt">White-label (sem marca)</span>
+                        <span data-lang="en" data-inline="true">White-label (no branding)</span>
+                    </li>
+                    <li>
+                        <span data-lang="pt">API access</span>
+                        <span data-lang="en" data-inline="true">API access</span>
+                    </li>
+                    <li>
+                        <span data-lang="pt">Todas as integrações</span>
+                        <span data-lang="en" data-inline="true">All integrations</span>
+                    </li>
+                    <li>
+                        <span data-lang="pt">Account manager dedicado</span>
+                        <span data-lang="en" data-inline="true">Dedicated account manager</span>
+                    </li>
+                </ul>
+                <a href="#" class="btn-secondary" data-lang="pt">Contactar</a>
+                <a href="#" class="btn-secondary" data-lang="en">Contact</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2 data-lang="pt">Pronto para Nunca Mais Perder um Cliente?</h2>
+        <h2 data-lang="en">Ready to Never Lose a Customer Again?</h2>
+        
+        <p data-lang="pt">Comece hoje e veja os resultados imediatamente</p>
+        <p data-lang="en">Start today and see results immediately</p>
+        
+        <a href="#pricing" class="btn-primary" style="background: white; color: var(--primary); font-size: 20px; padding: 18px 50px;" data-lang="pt">
+            Começar Agora →
+        </a>
+        <a href="#pricing" class="btn-primary" style="background: white; color: var(--primary); font-size: 20px; padding: 18px 50px;" data-lang="en">
+            Get Started →
+        </a>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>euconverto.com</h4>
+                <p data-lang="pt" style="color: rgba(255,255,255,0.7);">
+                    O seu assistente virtual que trabalha 24/7 para fazer crescer o seu negócio.
+                </p>
+                <p data-lang="en" style="color: rgba(255,255,255,0.7);">
+                    Your virtual assistant working 24/7 to grow your business.
+                </p>
+            </div>
+
+            <div class="footer-section">
+                <h4 data-lang="pt">Produto</h4>
+                <h4 data-lang="en">Product</h4>
+                <ul class="footer-links">
+                    <li><a href="#benefits" data-lang="pt">Benefícios</a></li>
+                    <li><a href="#benefits" data-lang="en">Benefits</a></li>
+                    
+                    <li><a href="#pricing" data-lang="pt">Preços</a></li>
+                    <li><a href="#pricing" data-lang="en">Pricing</a></li>
+                    
+                    <li><a href="#how" data-lang="pt">Como Funciona</a></li>
+                    <li><a href="#how" data-lang="en">How It Works</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4 data-lang="pt">Empresa</h4>
+                <h4 data-lang="en">Company</h4>
+                <ul class="footer-links">
+                    <li><a href="#" data-lang="pt">Sobre</a></li>
+                    <li><a href="#" data-lang="en">About</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            © 2025 euconverto.com <span data-lang="pt">Todos os direitos reservados.</span><span data-lang="en">All rights reserved.</span>
+        </div>
+    </footer>
+
+    <script>
+        function toggleLangDropdown() {
+            const dropdown = document.querySelector('.lang-dropdown');
+            const options = document.getElementById('langOptions');
+            dropdown.classList.toggle('open');
+            options.classList.toggle('open');
+        }
+
+        function selectLanguage(lang, displayText) {
+            document.documentElement.lang = lang;
+            document.getElementById('currentLang').textContent = displayText;
+            document.querySelector('.lang-dropdown').classList.remove('open');
+            document.getElementById('langOptions').classList.remove('open');
+            localStorage.setItem('language', lang);
+            localStorage.setItem('languageDisplay', displayText);
+        }
+
+        document.addEventListener('click', function(event) {
+            const langSwitcher = document.querySelector('.language-switcher');
+            if (langSwitcher && !langSwitcher.contains(event.target)) {
+                document.querySelector('.lang-dropdown')?.classList.remove('open');
+                document.getElementById('langOptions')?.classList.remove('open');
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('language') || 'pt';
+            const savedDisplay = localStorage.getItem('languageDisplay') || '🇵🇹';
+            document.documentElement.lang = savedLang;
+            document.getElementById('currentLang').textContent = savedDisplay;
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
